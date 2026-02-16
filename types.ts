@@ -2,29 +2,49 @@ export interface UserSettings {
   isOnboarded: boolean;
   name: string;
   avgOrderCost: number;
-  orderFrequency: number; // times per week
-  startDate: string; // ISO string
-  lastOrderDate: string; // ISO string (for streak calculation)
+  orderFrequency: number;
+  startDate: string;
+  lastOrderDate: string;
   currency: string;
   isPro: boolean;
-  goals: string[]; // Why are they quitting?
+  trialStartDate: string;
+  goals: string[];
   notificationsEnabled: boolean;
-  checkInTime: string; // "21:00"
+  checkInTime: string;
+}
+
+export interface DayRecord {
+  date: string;
+  checkedIn: boolean;
+  deliveryFree: boolean;
+  moneySaved: number;
+  moneySpent: number;
+  failReason?: string;
 }
 
 export interface StreakData {
   currentStreak: number;
   bestStreak: number;
-  lastCheckInDate: string | null; // ISO string YYYY-MM-DD
+  lastCheckInDate: string | null;
   totalMoneySaved: number;
   cravingsResisted: number;
+  totalResets: number;
+  streakHistory: StreakRecord[];
+}
+
+export interface StreakRecord {
+  startDate: string;
+  endDate: string;
+  length: number;
 }
 
 export interface CravingLog {
   id: string;
   timestamp: string;
-  trigger: string; // e.g., "Hungry", "Bored", "Stressed"
-  successful: boolean; // true if resisted, false if ordered
+  date: string;
+  trigger: string;
+  successful: boolean;
+  defeatReason?: string;
   notes?: string;
 }
 
@@ -41,4 +61,6 @@ export interface AppState {
   settings: UserSettings;
   streak: StreakData;
   logs: CravingLog[];
+  dayHistory: DayRecord[];
+  lastMilestone: number;
 }
